@@ -1,8 +1,25 @@
-# chrome-fleet
+<p align="center">
+  <img src="./assets/hero-banner.png" alt="chrome-fleet — 零弹窗多账号 Chrome 路由、CDP CLI 与 MCP 懒启动工具箱" width="100%" />
+</p>
 
-**面向 Windows 和 macOS 的零弹窗多账号 Chrome 路由、CDP CLI 与 MCP 懒启动工具箱（适配 Chrome 136+）。**
+<h1 align="center">chrome-fleet</h1>
 
-[English](./README.md) · [简体中文](./README.zh-CN.md)
+<p align="center">
+  <strong>面向 Windows 和 macOS 的零弹窗多账号 Chrome 路由、CDP CLI 与 MCP 懒启动工具箱（适配 Chrome 136+）。</strong><br/>
+  <em>Zero-prompt multi-account Chrome router, CDP CLI &amp; lazy MCP wrapper for AI agents.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/GclPlato3/chrome-fleet/actions"><img src="https://github.com/GclPlato3/chrome-fleet/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A522%20(0%20deps)-339933?logo=node.js&logoColor=white" alt="Node.js >= 22" />
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-0284c7" alt="Platforms" />
+  <img src="https://img.shields.io/badge/Chrome-136%2B%20Zero--Prompt-4285F4?logo=googlechrome&logoColor=white" alt="Chrome 136+" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b" alt="MIT License" /></a>
+</p>
+
+<p align="center">
+  <a href="./README.md">English / 双语主页</a> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./skills/chrome-fleet/SKILL.md">Agent SKILL.md</a> · <a href="https://github.com/GclPlato3/chrome-fleet/actions">Windows 编译产物下载</a>
+</p>
 
 ---
 
@@ -19,6 +36,16 @@
 | 外部链接跳转 | 乱跳档案或冲掉调试端口 | 按真实窗口 Z-Order 自动投递给**最近操作**的窗口（Win32 / macOS `lsappinfo`） |
 | 找错窗口 / 标签页 | 人工逐窗翻找 | 一条 `find-tab <关键词>` 跨所有档案定位 |
 
+## 三层协同架构
+
+![chrome-fleet 三层协同架构图](./assets/architecture.png)
+
+## 原生选号器与跟窗路由预览
+
+![chrome-fleet Windows 与 macOS 原生选号器预览](./assets/picker-preview.png)
+
+---
+
 ## 快速开始
 
 ### 1. 环境要求
@@ -33,7 +60,7 @@
 node scripts/chrome_cdp.mjs init
 ```
 
-会在 `~/.config/chrome-fleet/accounts.json` 生成配置（模板见 [config/accounts.example.json](./config/accounts.example.json)）。你可以自由修改账号 `key`、名称、端口以及可选的 `profileDir` / `profileDirWin` / `profileDirMac`（将 `"locale"` 改为 `"zh"` 可切换选号器为中文界面）。
+会在 `~/.config/chrome-fleet/accounts.json` 生成配置（模板见 [config/accounts.example.json](./config/accounts.example.json)）。将 `"locale"` 改为 `"zh"` 可切换选号器为中文界面。
 
 留空 `"profileDir": null` 时，自动存放在各系统标准隔离目录：
 - **Windows**：`%LOCALAPPDATA%\ChromeFleet\<key>`
@@ -65,6 +92,8 @@ node scripts/doctor.mjs find-tab "github"
 node scripts/doctor.mjs status
 ```
 
+---
+
 ## 原生选号器与“跟随最近窗口”默认浏览器路由
 
 ### Windows（`windows/`）
@@ -91,8 +120,10 @@ python3 macos/chrome-router.py --status
 ```
 
 - 构建 `~/Applications/Chrome Fleet Router.app`，通过 AppleScript `on run`（弹原生选号框）+ `on open location`（正确接收系统外部链接 Apple Event）。
-- 路由外部链接时通过 `lsappinfo visibleProcessList` 判定最前/最近使用的 Chrome 档案，已运行时直接走 CDP `/json/new` 开新页，避免 macOS 触发 `SingletonLock` 冲突。
+- 路由外部链接时通过 `lsappinfo visibleProcessList` 判定最前/最近使用的 Chrome 档案，已运行时直接走 CDP `PUT /json/new` 开新页，避免 macOS 触发 `SingletonLock` 冲突。
 - 可选：在 **系统设置 → 桌面与程序坞 → 默认网页浏览器** 中选择 `Chrome Fleet Router`。
+
+---
 
 ## MCP 懒启动配置（Claude Code / Codex / Antigravity 等）
 
